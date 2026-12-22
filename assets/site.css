@@ -14,7 +14,7 @@ body{margin:0;font-family:"Cairo",system-ui,"Segoe UI",Tahoma,sans-serif;font-si
 img,svg{display:block;max-width:100%}
 a{color:var(--violet);text-underline-offset:3px}
 h1,h2,h3{line-height:1.3;margin:0 0 .5em;font-weight:800;letter-spacing:0}
-h1{font-size:var(--fs-5);font-weight:900}
+h1{font-size:var(--fs-5);font-weight:900;text-wrap:balance}
 h2{font-size:var(--fs-4)}
 h3{font-size:var(--fs-2);font-weight:700}
 p{margin:0 0 1em;max-width:68ch}
