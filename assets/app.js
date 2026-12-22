@@ -29,15 +29,6 @@
     });
   });
 
-  // فيديو آراء الزبائن: لا يحمّل فيسبوك إلا عند الضغط
-  var rb = document.querySelector(".reel button");
-  if (rb) rb.addEventListener("click", function(){
-    var f = document.createElement("iframe");
-    f.src = "https://www.facebook.com/plugins/video.php?height=560&show_text=false&href=" + encodeURIComponent(rb.dataset.href);
-    f.title = "فيديو آراء الزبائن"; f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true;
-    rb.parentNode.appendChild(f); rb.remove();
-  });
-
   // رابط واتساب برسالة جاهزة
   function waLink(name, price){
     var msg = "السلام عليكم، نبي نطلب اشتراك: " + name + (price ? " (السعر المعروض " + price + " د.ل)" : "");
