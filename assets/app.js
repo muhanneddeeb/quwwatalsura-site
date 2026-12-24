@@ -37,7 +37,6 @@
 
   // الأسعار اللحظية من نفس مصدر البوت
   function applyPrices(rows){
-    var any = false, rate = null, at = null, stale = false;
     rows.forEach(function(r){
       var els = document.querySelectorAll('[data-code="' + r.code + '"]');
       els.forEach(function(el){
@@ -45,12 +44,11 @@
         var ok = r.price_lyd != null && !r.rate_is_stale;
         if (priceEl) {
           if (ok) { priceEl.classList.remove("ask"); priceEl.innerHTML = (priceEl.dataset.from ? '<span class="from">من</span>' : "") + '<span class="num">' + fmt(r.price_lyd) + '</span><span class="cur">د.ل</span>'; }
-          else { priceEl.classList.add("ask"); priceEl.textContent = "اسأل عن سعر اليوم"; }
+          else { priceEl.classList.add("ask"); priceEl.textContent = "اسأل عن السعر"; }
         }
         var a = el.querySelector("a.js-order");
         if (a) a.href = waLink(a.dataset.name, ok ? fmt(r.price_lyd) : null);
       });
-      if (r.rate_used) { any = true; rate = r.rate_used; at = r.rate_fetched_at; stale = stale || r.rate_is_stale; }
     });
     // أقل سعر لكل خدمة في لوحة الأسعار
     document.querySelectorAll("[data-min-of]").forEach(function(el){
@@ -58,19 +56,6 @@
       rows.forEach(function(r){ if (codes.indexOf(r.code) > -1 && r.price_lyd != null && !r.rate_is_stale) min = min == null ? r.price_lyd : Math.min(min, r.price_lyd); });
       if (min != null) el.querySelector(".num").textContent = fmt(min);
     });
-    var live = document.querySelectorAll(".js-live");
-    live.forEach(function(l){
-      l.classList.add("on");
-      var t = l.querySelector("span");
-      if (t) t.textContent = stale ? "أسعار الدولار تتحدث، اسألنا" : "الأسعار محدّثة الآن";
-    });
-    if (any && at) {
-      var d = new Date(at);
-      var s = d.toLocaleString("ar-LY", {timeZone:"Africa/Tripoli", weekday:"long", hour:"numeric", minute:"2-digit"});
-      document.querySelectorAll(".js-rate").forEach(function(el){
-        el.textContent = stale ? "أسعار الاشتراكات المرتبطة بالدولار تتحدث حالياً." : "آخر تحديث لسعر الدولار: " + s + ".";
-      });
-    }
   }
 
   if (CFG.sb && window.fetch && document.querySelector("[data-code]")) {
